@@ -68,10 +68,22 @@ class Main:  # pylint: disable=too-few-public-methods
         parser.add_argument("-v", "--version", required=False, action="store_true",
                             help="Print the version and exit")
 
+        parser.add_argument("-i", "--copy-initial", required=False, action="store_true",
+                            help="Copy the initial version of the file as well")
+        parser.add_argument("-d", "--directory", type=str, default=".",
+                            help="Target directory to copy files to")
+
+        parser.add_argument("watchlist", nargs='*', metavar="<file to watch>",
+                            help="A file to watch")
+
         args: argparse.Namespace = parser.parse_args()
 
         if args.version:
             Main._print_version()
+            parser.exit()
+
+        if args.watchlist is None or len(args.watchlist) < 1:
+            parser.print_help()
             parser.exit()
 
         return args
